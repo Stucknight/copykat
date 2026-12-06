@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/app",
+    "crates/libs/*"
+]
+
+[workspace.package]
+version = "0.1.0"
+description = "A Digital Audio Workstation made with Rust for educational purposes"
+repository = "https://github.com/Stucknight/copykat.git"
+authors = ["Stucknight"]
+license = "GPL-3.0-or-later"
+publish = false
+
+edition = "2024"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+perf = { level = "deny", priority = -1 }
+
+allow_attributes_without_reason = "deny"
+branches_sharing_code = "warn"
+collapsible_else_if = "deny"
+inline_trait_bounds = "deny"
+needless_return = "allow"
+new_without_default = "warn"
+str_to_string = "warn"
+use_self = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[workspace.dependencies]
+
